@@ -1,0 +1,176 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   GLOBAL STYLES — SPA KUWAIT
+   Design system: "Measured Presence"
+   ───────────────────────────────────────────────────────────────────────── */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── FONT DECLARATIONS ──────────────────────────────────────────────────── */
+/*
+  Production note:
+  Replace these with your licensed typefaces.
+  - Cormorant Garamond (serif display) — available via Google Fonts or licensed
+  - Suisse Int'l or Neue Haas Grotesk (sans) — require commercial license
+  
+  Fallback stack below uses closest system equivalents for development.
+  Import your chosen fonts in app/layout.tsx via next/font.
+*/
+
+/* ─── CSS CUSTOM PROPERTIES ──────────────────────────────────────────────── */
+:root {
+  /* Colour tokens — mirrored from tailwind.config.ts for CSS usage */
+  --color-qarar:          #0D0B09;
+  --color-qarar-deep:     #080604;
+  --color-qarar-mid:      #131009;
+  --color-qarar-subtle:   #1A1610;
+  --color-bronze:         #A07848;
+  --color-bronze-light:   #C49A62;
+  --color-bronze-dim:     #7A5A34;
+  --color-bronze-muted:   rgba(160, 120, 72, 0.15);
+  --color-parchment:      #E8E0D0;
+  --color-parchment-dim:  #A89880;
+  --color-parchment-ghost:#60503C;
+  --color-slate-taupe:    #2A2420;
+  --color-slate-mid:      #3A3028;
+
+  /* Typography tokens */
+  --font-serif:   var(--font-cormorant, "Cormorant Garamond", Georgia, serif);
+  --font-sans:    var(--font-suisse, "Helvetica Neue", "Arial", sans-serif);
+
+  /* Spacing tokens */
+  --gutter:         clamp(1.5rem, 4vw, 4rem);
+  --section-y:      10rem;
+  --section-y-sm:   6rem;
+  --section-y-lg:   14rem;
+
+  /* Transition tokens */
+  --ease-luxury:    cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-dissolve:  cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-base:  900ms;
+  --duration-hover: 600ms;
+}
+
+/* ─── BASE RESET ──────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Prevent layout shift from scrollbar appearing */
+  scrollbar-gutter: stable;
+  /* Smooth scrolling — browser handles, no JS needed */
+  scroll-behavior: smooth;
+  /* Prevent font size inflation on mobile */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-qarar);
+  color: var(--color-parchment);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.7;
+  /* Subpixel antialiasing for dark backgrounds */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Hide default cursor on desktop — custom cursor takes over */
+  /* cursor: none; — uncomment once CustomCursor component is active */
+  overflow-x: hidden;
+}
+
+/* ─── SELECTION STYLE ─────────────────────────────────────────────────────── */
+::selection {
+  background-color: var(--color-bronze-muted);
+  color: var(--color-parchment);
+}
+
+/* ─── SCROLLBAR ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-qarar-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-bronze-dim);
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-bronze);
+}
+
+/* ─── TYPOGRAPHY BASE ─────────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--color-parchment);
+}
+
+p {
+  font-family: var(--font-sans);
+  color: var(--color-parchment-dim);
+  max-width: 38rem;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img, video {
+  max-width: 100%;
+  display: block;
+}
+
+/* ─── FOCUS STYLES ────────────────────────────────────────────────────────── */
+/* Keyboard-only focus — hidden on mouse interaction */
+:focus-visible {
+  outline: 1px solid var(--color-bronze);
+  outline-offset: 4px;
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ─── UTILITY CLASSES — NOT IN TAILWIND CONFIG ───────────────────────────── */
+/* Full-bleed — breaks out of container */
+.full-bleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+/* Text balance — for headlines */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Bronze rule — reusable 1px line */
+.bronze-rule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-bronze-dim);
+  opacity: 0.3;
+}
+
+/* Visually hidden — accessibility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
